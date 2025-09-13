@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+     .logo {
+        display: flex;
+        justify-content: left;  /* Horizontally center the logo */
+        align-items: left;      /* Vertically center if inside a fixed-height container */
+        padding: 10px;
+      }
+      
+      .logo-image img {
+        width: 150px;              /* Adjust size as needed */
+        height: auto;              /* Maintain aspect ratio */
+        border-radius: 30px;        /* Optional: round corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow */
+      }
+  </style>
+</head>
+<body>
+  <nav>
+    {% load static %}
+    <div class="logo">
+      <div class="logo-image">
+        <img src="{% static 'images/logo.jpg' %}" alt="logo" />
+      </div>
+    </div>
+    <div class="menu-items">
+      <ul class="navLinks">
+        <li class="navList active"><a href="{% url 'index' %}"><ion-icon name="home-outline"></ion-icon><span class="links">Dashboard</span></a></li>
+        <li class="navList"><a href="{% url 'transaction' %}"><ion-icon name="folder-outline"></ion-icon><span class="links">My Transaction</span></a></li>
+        <li class="navList"><a href="{% url 'analytics' %}"><ion-icon name="analytics-outline"></ion-icon><span class="links">Analytics</span></a></li>
+      </ul>
+      <ul class="bottom-link">
+        <li><a href="#">
+          <ion-icon name="person-circle-outline"></ion-icon>
+          <span class="links">{{ username }}</span> <!-- Use the username passed from the view -->
+      </a></li>
+       <li><a href="{% url 'logout' %}">
+          <ion-icon name="log-out-outline"></ion-icon>
+          <span class="links">Logout</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="dashboard">
+    <div class="container">
+      <div class="overview">
+        <div class="title">
+          <ion-icon name="speedometer"></ion-icon>
+          <span class="text">Welcome to Dashboard</span>
+        </div>
+        <hr />
+        <div class="wrapper">
+          <div class="card">
+            <h1>💸 Cash Flow Minimizer</h1>
+            <p class="subtitle">Split bills. Minimize debts. Simplify life.</p>
+
+            <div class="form">
+              <input type="text" id="from" placeholder="From" />
+              <input type="text" id="to" placeholder="To" />
+              <input type="date" id="Date" />
+              <input type="time" id="time" />
+              <input type="number" id="amount" placeholder="Amount (₹)" />
+              <button id="addBtn">➕ Add</button>
+            </div>
+
+            <div class="section">
+              <h2>📄 Transactions</h2>
+              <ul id="transactionList"></ul>
+            </div>
+
+            <button class="submit" id="submitBtn">✨ Minimize Cash Flow</button>
+
+            <div class="section">
+              <h2>✅ Result</h2>
+              <ul id="resultList"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="transaction-buttons">
+          <button class="btn send">Send</button>
+          <button class="btn receive">Receive</button>
+          <button class="btn send">MY REQUEST</button>
+        </div>
+      </div>
+
+      <div class="data-table activityTable">
+        <div class="title">
+          <ion-icon name="time-outline"></ion-icon>
+          <span class="text">Recent Activities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="{% static 'index.js' %}"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
